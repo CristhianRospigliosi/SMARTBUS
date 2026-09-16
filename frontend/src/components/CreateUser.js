@@ -18,21 +18,25 @@ export default function ListUsers() {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        axios.post('http://localhost:80/api_2/users/save', inputs).then(function(response){
-            if (response.data.status === 1) {
-                setAlert({ type: "success", message: response.data.message });
-                setTimeout(() => navigate('/user/login'), 1500);
-            } else {
-                setAlert({ type: "error", message: response.data.message });
-            }
-        });
+        console.log("CHECKPOINT 1: Se ejecutó handleSubmit");
+        console.log("Datos que voy a enviar:", inputs);
+
+        axios.post('http://localhost:8080/api/v1/users', inputs)
+            .then(function(response) {
+                console.log("CHECKPOINT 2: Backend respondió");
+                console.log("Respuesta del backend:", response.data);
+            })
+            .catch(function(error) {
+                console.log("CHECKPOINT ERROR: Axios falló");
+                console.log(error);
+            });
     };
 
     return (
         <div className="register-page">
             <div className="register-card">
                 <h2>Crea tu cuenta</h2>
-
+ 
                 {alert && (
                     <div style={{
                         color: alert.type === "error" ? "red" : "green",
@@ -44,7 +48,7 @@ export default function ListUsers() {
                 )}
 
                 <form onSubmit={handleSubmit}>
-                    <div className="register-group">
+{/*                    <div className="register-group">
                         <label>DNI:</label>
                         <input
                             type="text"
@@ -61,7 +65,7 @@ export default function ListUsers() {
                             <span className="register-warning">⚠ El DNI debe tener exactamente 8 dígitos</span>
                         )}
                     </div>
-
+                       
                     <div className="register-group">
                         <label>Nombre:</label>
                         <input type="text" name="name" onChange={handleChange} placeholder="Ingresa tu nombre" />
@@ -70,13 +74,13 @@ export default function ListUsers() {
                     <div className="register-group">
                         <label>Apellido:</label>
                         <input type="text" name="apellido" onChange={handleChange} placeholder="Ingresa tu apellido" />
-                    </div>
+                    </div>*/}
 
                     <div className="register-group">
                         <label>Nombre de Usuario:</label>
                         <input type="text" name="username" onChange={handleChange} placeholder="Ingresa tu nombre de usuario" />
                     </div>
-
+{/*
                     <div className="register-group">
                         <label>Número:</label>
                         <input
@@ -94,7 +98,7 @@ export default function ListUsers() {
                             <span className="register-warning">⚠ El número debe tener 9 dígitos</span>
                         )}
                     </div>
-
+                         */}
                     <div className="register-group">
                         <label>Correo electrónico:</label>
                         <input
@@ -109,7 +113,11 @@ export default function ListUsers() {
 
                     <div className="register-group">
                         <label>Contraseña:</label>
-                        <input type="password" name="contrasena" onChange={handleChange} placeholder="Crea una contraseña" />
+                        <input type="password" name="password" onChange={handleChange} placeholder="Crea una contraseña" />
+                    </div>
+                    <div className="register-group">
+                        <label>id_persona:</label>
+                        <input type="id_persona" name="id_persona" onChange={handleChange} placeholder="Crea una contraseña" />
                     </div>
 
                     <button type="submit" className="btn-register">Crear cuenta</button>
