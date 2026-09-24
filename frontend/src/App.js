@@ -27,7 +27,6 @@ function AppContent() {
   };
 
   const esAdminSmartBus = esCorreoSmartBus(user);
-  // Determinar la ruta activa
   const path = location.pathname.startsWith("atraccion/search") ? "ciudad" : location.pathname.replace("/", "") || "home";
 
   const handleClear = () => {
@@ -46,7 +45,6 @@ function AppContent() {
   
   return (
     <>
-      {/* --- HEADER --- */}
       <header className="header">
         {/* Botón hamburguesa */}
         <button className="menu-button" onClick={toggleMenu}>
@@ -68,7 +66,7 @@ function AppContent() {
         {/* Login */}
         {user ? (
           <div className="login-section">
-            <Link  className="nav-link login-button" to="user/perfil">{user.nombre_usuario}</Link>
+            <Link  className="nav-link login-button" to="user/perfil">{user.username}</Link>
           </div>
         ) : (
           <div className="login-section">

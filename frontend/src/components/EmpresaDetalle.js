@@ -9,10 +9,7 @@ import headerEmpresas_2 from "./imagenes_f/arq_masivo.png";
 import headerEmpresas_3 from "./imagenes_f/mega_bus.png";
 import headerEmpresas_4 from "./imagenes_f/emirasetran.png";
 
-/*
-    Todo queda dentro de EmpresaDetalle.
-    Aquí puedes asociar cada empresa con una imagen.
-*/
+
 const informacionEmpresas = [
     {
         id_empresa: 1,
@@ -223,7 +220,6 @@ console.log("IMAGEN_URL ACTUAL:", rutaActual?.imagen_url);
 console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta);
     return (
         <div className="ciudad-container">
-            {/* --- HEADER --- */}
             <section
                 className="ciudad-hero"
                 style={{ backgroundImage: `url(${imagenCabecera})` }}
@@ -235,7 +231,6 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                 </div>
             </section>
 
-            {/* --- REEL DE EMPRESAS --- */}
             <section className="empresa-reel-section">
                 <h2>Empresas disponibles</h2>
 
@@ -282,7 +277,6 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                 </div>
             </section>
 
-            {/* --- BOTONES DE RUTAS --- */}
             <section className="rutas-botones-section">
                 <h2>Rutas de {empresaActual.nombre}</h2>
 
@@ -311,7 +305,6 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                 )}
             </section>
 
-            {/* --- INFORMACIÓN DE LA RUTA SELECCIONADA --- */}
             {rutaActual && (
                 <section className="resultado-container">
                     <div className="resultado-card">
@@ -370,7 +363,6 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                 </section>
             )}
             
-            {/* --- MAPA DE LA RUTA SELECCIONADA --- */}
             {rutaActual && <RutaMapa ruta={rutaActual} user={user} />}
 
             

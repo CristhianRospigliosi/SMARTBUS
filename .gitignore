@@ -1,18 +1,47 @@
-# Dependencias de Node
+# =========================
+# Node / React
+# =========================
 node_modules/
-
-# Builds
 build/
 dist/
 
+# =========================
 # Variables de entorno
+# =========================
 .env
 .env.*
 !.env.example
 
+# =========================
 # Logs
+# =========================
 *.log
 
-# Archivos del sistema
+# =========================
+# Java / Maven
+# =========================
+backend/smt/target/
+*.class
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# Sistema operativo
+# =========================
 .DS_Store
 Thumbs.db
+
+# =========================
+# Archivos temporales
+# =========================
+*.tmp
+*.temp
+# Archivos temporales de sesiones SQL
+*.session.sql
+
+.vscode/

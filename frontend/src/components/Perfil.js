@@ -3,9 +3,9 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { FaPencilAlt, FaCheck } from "react-icons/fa";
 import './UserPerfil.css';
-import { FaEdit } from "react-icons/fa";
 
 export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
+    console.log("USER EN PERFIL:", user.apellido);
     const navigate = useNavigate();
     const [visitadas, setVisitadas] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -39,7 +39,6 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
 
 
 
-    // NEW: local editable fields
     const [isEditingName, setIsEditingName] = useState(false);
     const [isEditingApellido, setIsEditingApellido] = useState(false);
     const [tempName, setTempName] = useState("");
@@ -50,23 +49,19 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
     const [tempEmail, setTempEmail] = useState("");
 
     const handleVisitadaClick = async (atraccion) => {
-    const id = atraccion.atraccion_id;        // id de la atracción clickeada
+    const id = atraccion.atraccion_id;       
     const provinciaId = atraccion.provincia_id;
 
     try {
-        // 1️⃣ Cargar provincia
         const provinciaRes = await axios.get(`http://localhost:80/api_2/provincia/${provinciaId}`);
         const provincia = provinciaRes.data.provincia;
 
-        // 2️⃣ Cargar información COMPLETA de la atracción desde backend
         const atraccionRes = await axios.get(`http://localhost:80/api_2/atraccion/${id}`);
         const atraccionCompleta = atraccionRes.data.atraccion;
 
-        // 3️⃣ Guardar en tus variables de estado
         setProvincia(provincia);
         setAtraccion(atraccionCompleta);
 
-        // 4️⃣ Navegar a la pantalla
         navigate("/atraccion/search");
 
     } catch (error) {
@@ -113,14 +108,13 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
 
     if (showNoUser) return <h2>No user logged in</h2>;
 
-    if (!user) return null; // evita mostrarlo de nuevo en otras páginas
+    if (!user) return null; 
 
     const handleLogout = () => {
         setUser(null);
         navigate("/");
     };
 
-     // 💾 Save updated field
     const validarCampo = (field, value) => {
     const limpio = String(value || "").trim();
 

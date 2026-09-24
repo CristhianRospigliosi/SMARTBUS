@@ -102,17 +102,14 @@ export default function Empresas({
             const rutas = res.data.rutas || [];
             const primeraRuta = rutas.length > 0 ? rutas[0] : null;
 
-            // Guardar en estados de React
             setEmpresa(empresa);
             setRutasEmpresa(rutas);
             setRutaSeleccionada(primeraRuta);
 
-            // Guardar también en sessionStorage por si la página se recarga
             sessionStorage.setItem("empresaSeleccionada", JSON.stringify(empresa));
             sessionStorage.setItem("rutasEmpresa", JSON.stringify(rutas));
             sessionStorage.setItem("rutaSeleccionada", JSON.stringify(primeraRuta));
 
-            // Pasar también por navigate
             navigate(`/empresa/${id_empresa}`, {
                 state: {
                     empresa,

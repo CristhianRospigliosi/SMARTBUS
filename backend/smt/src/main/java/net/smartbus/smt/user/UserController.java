@@ -1,11 +1,21 @@
 package net.smartbus.smt.user;
 
+import net.smartbus.smt.dto.NuevoUsuario;
+import net.smartbus.smt.dto.RequestLogin;
+import net.smartbus.smt.dto.UserResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.security.autoconfigure.SecurityProperties.User;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+import net.smartbus.smt.dto.UserResponse;
+import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/api/v1")
@@ -14,18 +24,18 @@ public class UserController {
     @Autowired 
     private UserRepository userRepository;
 
+    @Autowired
+    private UserService userService;
+
     @PostMapping("/users")
-    public Users saveUser(@RequestBody Users user) {
-
-        System.out.println("CHECKPOINT 3: Controller recibió la petición");
-        System.out.println("Usuario recibido: " + user);
-
-        Users savedUser = userRepository.save(user);
-
-        System.out.println("CHECKPOINT 4: Usuario guardado");
-        System.out.println("Usuario guardado: " + savedUser);
-
-        return savedUser;
+    public Users saveUsers(@Valid @RequestBody NuevoUsuario data) {
+        return userService.SaveUserNew(data);
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse> searchUsers(@RequestBody RequestLogin data){
+        System.out.println("username: " + data.getEmail());
+        UserResponse response = userService.SearchUsers(data);
+        return ResponseEntity.ok(response);
+    }
 }

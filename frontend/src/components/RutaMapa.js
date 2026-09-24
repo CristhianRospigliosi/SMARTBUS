@@ -13,7 +13,6 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./RutaMapa.css";
 
-// Corrige íconos de Leaflet
 delete L.Icon.Default.prototype._getIconUrl;
 
 L.Icon.Default.mergeOptions({
@@ -51,8 +50,6 @@ const tiposIncidencia = {
 };
 
 const RADIO_INCIDENTE_KM = 0.03; 
-// 0.03 km = 30 metros
-// Si quieres más tolerancia usa 0.05 = 50 metros
 
 function distanciaKm(lat1, lng1, lat2, lng2) {
     const R = 6371;
@@ -259,7 +256,6 @@ export default function RutaMapa({ ruta, user = null }) {
         }
     );
 }, []);
-    // Este return ahora va DESPUÉS de los hooks
     if (!ruta || coordenadas.length === 0) {
         return null;
     }
@@ -343,7 +339,6 @@ export default function RutaMapa({ ruta, user = null }) {
                     </CircleMarker>
                 )}
 
-                {/* Puntos pequeños solo para administradores */}
                 {esAdminIncidencias &&
                     coordenadas.map((p) => (
                         <CircleMarker
@@ -392,7 +387,6 @@ export default function RutaMapa({ ruta, user = null }) {
                         </CircleMarker>
                     ))}
 
-                {/* Marcadores de paraderos */}
                 {coordenadas
                     .filter((p) => p.id_paradero && p.nombre)
                     .map((p, index) => (
@@ -411,7 +405,6 @@ export default function RutaMapa({ ruta, user = null }) {
                         </Marker>
                     ))}
 
-                {/* Marcadores de incidencias visibles para todos */}
                 {incidencias.map((incidencia) => {
                     const info =
                         tiposIncidencia[incidencia.tipo] || {

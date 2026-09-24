@@ -38,7 +38,6 @@ export default function ReseñasSection({ user, atraccion }) {
                     const actual = prev[resenaId] || [];
                     let updated;
 
-                    // si ya dio like → quitarlo
                     if (actual.includes(user.id)) {
                         updated = actual.filter(u => u !== user.id);
                     } else {
@@ -53,7 +52,6 @@ export default function ReseñasSection({ user, atraccion }) {
     };
 
 
-    // 🔹 Cargar reseñas cuando cambia la atracción
     useEffect(() => {
         if (!atraccion || !atraccion.atraccion_id) return; // 👈 evita llamadas vacías
 
@@ -91,7 +89,6 @@ export default function ReseñasSection({ user, atraccion }) {
 
 
 
-    // 🔹 Enviar nueva reseña
     const handleSubmit = (e) => {
         e.preventDefault();
         if (!user) return alert("Inicia sesión para dejar una reseña");
@@ -111,7 +108,6 @@ export default function ReseñasSection({ user, atraccion }) {
                     setTexto("");
                     setEstrellas(5);
                 } else {
-                    // Si la api_2 devuelve algo distinto (como status), recargar la lista
                     axios
                         .get(`http://localhost:80/api_2/resenas/${atraccion.atraccion_id}`)
                         .then((r) => setReseñas(Array.isArray(r.data) ? r.data : []));
@@ -122,7 +118,6 @@ export default function ReseñasSection({ user, atraccion }) {
 
     return (
         <div>
-              {/* 🔹 Formulario (solo si el usuario está logueado) */}               
                 {user && atraccion?.atraccion_id && (
                 <div className="reseña-form-container"> 
                 <form onSubmit={handleSubmit} className="reseña-form">
@@ -155,7 +150,6 @@ export default function ReseñasSection({ user, atraccion }) {
             )}
             <h3>Reseñas de otros usuarios</h3>
 
-            {/* 🔹 Mostrar reseñas existentes */}
             <div className="reseñas-container">
             {reseñas.length > 0 ? (
             reseñas.map((r) => (
@@ -189,17 +183,7 @@ export default function ReseñasSection({ user, atraccion }) {
     </svg>
     <span className="like-count">{likes[r.id]?.length || 0}</span>
 </div>
-
-
-
-
-
-
-
-
-
                     <p className="reseña-texto">{r.reseña}</p>
-                    {/* 🗑️ Mostrar solo si pertenece al usuario logueado */}
                     {user && r.usuario_id === user.id && (
                         <span
                             className="trash-icon"
@@ -219,7 +203,6 @@ export default function ReseñasSection({ user, atraccion }) {
         )}
 
             </div>
-            {/* Popup para confirmar eliminación */}
             {showModal && (
                 <div className="modal-overlay">
                     <div className="modal-box">
@@ -232,7 +215,6 @@ export default function ReseñasSection({ user, atraccion }) {
                     </div>
                 </div>
             )}
-            {/* Popup si el usuario no ha iniciado sesión */}
             {showLoginModal && (
                 <div className="modal-overlay">
                     <div className="modal-box">

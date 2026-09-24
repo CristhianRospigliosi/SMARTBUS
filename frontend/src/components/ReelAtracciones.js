@@ -5,7 +5,7 @@ import "../App.css";
 export default function ReelAtracciones({ provinciaId, onSelectAtraccion }) {
     const [atracciones, setAtracciones] = useState([]);
     const [loading, setLoading] = useState(true);
-    const reelRef = useRef(null); // 🔹 referencia al contenedor del reel
+    const reelRef = useRef(null); 
 
     useEffect(() => {
         const fetchAtracciones = async () => {

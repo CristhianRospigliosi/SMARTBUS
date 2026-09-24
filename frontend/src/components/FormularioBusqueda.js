@@ -26,10 +26,8 @@ export default function FormularioBusqueda({ setAtraccion, setProvincia }) {
       if (data.status === 1) {
         const lugarSeleccionado = data.recomendacion;
 
-        // Guarda la atracción recomendada
         setAtraccion(lugarSeleccionado);
 
-        // Si tiene provincia, la obtiene desde el backend
         if (lugarSeleccionado.provincia_id) {
           const provinciaRes = await fetch(
             `http://localhost:80/api_2/provincia/${lugarSeleccionado.provincia_id}`
@@ -41,7 +39,6 @@ export default function FormularioBusqueda({ setAtraccion, setProvincia }) {
           }
         }
 
-        // Navega a la vista de resultados
         navigate(
           `/atraccion/search?nombre=${encodeURIComponent(
             lugarSeleccionado.atraccion_nombre

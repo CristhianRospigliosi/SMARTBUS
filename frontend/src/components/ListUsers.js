@@ -52,7 +52,6 @@ export default function ListUser({  user, atraccion, setAtraccion, setProvincia 
         fetchParaderos();
     }, []);
     useEffect(() => {
-    // Asignamos la atracción con ID 107 solo al cargar la página
         setAtraccion({ atraccion_id: 107 });
     }, [setAtraccion]);
 
@@ -79,12 +78,10 @@ export default function ListUser({  user, atraccion, setAtraccion, setProvincia 
             if (res.data.status === 1) {
                 let rutas = [];
 
-                // Si el backend ya devuelve varias rutas
                 if (Array.isArray(res.data.rutas)) {
                     rutas = res.data.rutas;
                 }
 
-                // Compatibilidad con tu backend actual, que devuelve solo una ruta
                 else if (res.data.ruta) {
                     rutas = [res.data.ruta];
                 }

@@ -14,7 +14,6 @@ export default function Sidebar({ isMenuOpen, toggleMenu }) {
         </nav>
       </aside>
 
-      {/* Overlay */}
       <div
         className={isMenuOpen ? "overlay active" : "overlay"}
         onClick={toggleMenu}

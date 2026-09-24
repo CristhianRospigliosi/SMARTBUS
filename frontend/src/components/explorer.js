@@ -11,7 +11,6 @@ import cylloma from "./imagenes_f/graficos.png";
 import caraveli from "./imagenes_f/graficos.png";
 import castilla from "./imagenes_f/graficos.png";
 
-// --- Datos de ejemplo (asociados por ID de provincia) ---
 const dataCiudades = {
   3: { nombre: "Islay", imagenHeader: islay },
   4: { nombre: "Camaná", imagenHeader: camana },
@@ -30,8 +29,7 @@ export function Explorer({ setProvincia, setAtraccion }) {
     setLoading(true);
 
     try {
-      // Guardar ID
-      // Obtener provincia
+
       const provinciaRes = await axios.get(`http://localhost:80/api_2/provincia/${id}`);
 
       const provinciaData = provinciaRes.data.provincia;
@@ -41,7 +39,6 @@ export function Explorer({ setProvincia, setAtraccion }) {
 
       setProvincia(provinciaData);
 
-      // Obtener atracción asociada
       const atraccionRes = await axios.get(`http://localhost:80/api_2/atracciones/oneByProvincia/${id}`);
 
       if (atraccionRes.data && atraccionRes.data.status === 1) {
@@ -50,7 +47,6 @@ export function Explorer({ setProvincia, setAtraccion }) {
         console.warn("⚠️ [6.1] No se encontró atracción en esa provincia.");
       }
 
-      // Redirigir
       navigate("/atraccion/search");
 
     } catch (error) {

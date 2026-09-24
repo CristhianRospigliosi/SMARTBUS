@@ -8,7 +8,7 @@ import './login.css';
 
 export default function Login({ setUser }) {
     const navigate = useNavigate();
-    const [inputs, setInputs] = useState({ email: "", contrasena: "" });
+    const [inputs, setInputs] = useState({ email: "", password: "" });
     
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -18,12 +18,14 @@ export default function Login({ setUser }) {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        axios.post("http://localhost:80/api_2/users/login", inputs)
+        axios.post("http://localhost:8080/api/v1/login", inputs)
             .then((response) => {
                 if (response.data.status === 1) {
-                    setUser(response.data.user); 
+                    setUser(response.data); 
+                    console.log("Respuesta del backend:", response.data);
                     navigate("/");
                 } else {
+                    console.log("Respuesta del backend:", response.data);
                     alert("Incorrect email or password!");
                 }
             })
@@ -46,7 +48,7 @@ export default function Login({ setUser }) {
                                 
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
-                        <input type="password" id="password" name="contrasena" value={inputs.contrasena} onChange={handleChange}/>
+                        <input type="password" id="password" name="password" value={inputs.password} onChange={handleChange}/>
                     </div>
 
                     <button type="submit" className="btn-signin">Sign in</button>

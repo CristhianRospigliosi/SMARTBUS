@@ -7,7 +7,6 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
     const [visited, setVisited] = useState(false);
     const location = useLocation();
 
-    // 🔹 Si llegas con ?nombre=Misti, busca automáticamente
     useEffect(() => {
         const params = new URLSearchParams(location.search);
         const nombre = params.get("nombre");
@@ -28,13 +27,11 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
         .catch(() => alert("Error al buscar la recomendación."));
     }, [location.search, setAtraccion]);
 
-    // 🔹 Manejador de input
     const handleChange = (e) => {
         const { name, value } = e.target;
         setInputs({ ...inputs, [name]: value });
     };
 
-    // 🔹 Buscar atracción manualmente
     const handleSubmit = (e) => {
         e.preventDefault();
         axios.post("http://localhost:80/api_2/atracciones/busqueda", inputs)
@@ -48,7 +45,6 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
             .catch(() => alert("Error en la búsqueda."));
     };
 
-    // 🔹 Verificar si el usuario ya visitó esta atracción
     useEffect(() => {
         if (user && atraccion?.atraccion_id) {
             axios.get(`http://localhost:80/api_2/visitado/${user.id}/${atraccion.atraccion_id}`)
@@ -57,7 +53,6 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
         }
     }, [user, atraccion?.atraccion_id]);
 
-    // 🔹 Marcar como visitado
     const handleVisitado = () => {
         if (!user || !atraccion) return;
 
