@@ -29,7 +29,7 @@ export default function ReseñasSection({ user, atraccion }) {
             return;
         }
         axios.post("http://localhost:80/api_2/me_gusta", {
-            usuario_id: user.id,
+            usuario_id: user?.id,
             resena_id: resenaId
         })
         .then(res => {
@@ -38,10 +38,10 @@ export default function ReseñasSection({ user, atraccion }) {
                     const actual = prev[resenaId] || [];
                     let updated;
 
-                    if (actual.includes(user.id)) {
-                        updated = actual.filter(u => u !== user.id);
+                    if (actual.includes(user?.id)) {
+                        updated = actual.filter(u => u !== user?.id);
                     } else {
-                        updated = [...actual, user.id];
+                        updated = [...actual, user?.id];
                     }
 
                     return { ...prev, [resenaId]: updated };
@@ -96,7 +96,7 @@ export default function ReseñasSection({ user, atraccion }) {
 
         axios
             .post("http://localhost:80/api_2/resenas", {
-                usuario_id: user.id,
+                usuario_id: user?.id,
                 atraccion_id: atraccion.atraccion_id,
                 reseña: texto,
                 estrellas,
@@ -184,7 +184,7 @@ export default function ReseñasSection({ user, atraccion }) {
     <span className="like-count">{likes[r.id]?.length || 0}</span>
 </div>
                     <p className="reseña-texto">{r.reseña}</p>
-                    {user && r.usuario_id === user.id && (
+                    {user && r.usuario_id === user?.id && (
                         <span
                             className="trash-icon"
                             onClick={() => handleDeleteResena(r.id)}

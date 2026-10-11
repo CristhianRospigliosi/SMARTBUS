@@ -57,7 +57,7 @@ export default function Empresas({
     useEffect(() => {
         const cargarEmpresas = async () => {
             try {
-                const res = await axios.get("http://localhost:80/api_2/empresas");
+                const res = await axios.get("http://localhost:8080/api/v2/empresas");
 
                 if (res.data.status === 1) {
                     setEmpresasBD(res.data.empresas);
@@ -90,7 +90,7 @@ export default function Empresas({
 
         try {
             const res = await axios.get(
-                `http://localhost:80/api_2/empresa-completa/${id_empresa}`
+                `http://localhost:8080/api/v2/empresa/${id_empresa}`
             );
 
             if (res.data.status !== 1) {
@@ -152,7 +152,7 @@ export default function Empresas({
                     >
                         <div className="empresa-info-inner">
                             <div className="empresa-info-front">
-                                <h2>{empresaActual.nombre}</h2>
+                                <h2>{empresaActual.nombre_empresa}</h2>
                                 <p>{empresaActual.descripcion}</p>
                                 <small>
                                     Haz click aquí para ver los datos registrados.
@@ -162,7 +162,7 @@ export default function Empresas({
                             <div className="empresa-info-back">
                                 {datosBD ? (
                                     <>
-                                        <h2>{datosBD.nombre}</h2>
+                                        <h2>{datosBD.nombre_empresa}</h2>
 
                                         <div className="empresa-datos">
                                             <p>
@@ -172,7 +172,7 @@ export default function Empresas({
 
                                             <p>
                                                 <strong>Teléfono:</strong>{" "}
-                                                {datosBD.telefono}
+                                                {datosBD.numero}
                                             </p>
 
                                             <p>
@@ -216,7 +216,7 @@ export default function Empresas({
                         >
                             <img
                                 src={empresaActual.imagen}
-                                alt={empresaActual.nombre}
+                                alt={empresaActual.nombre_empresa}
                             />
 
                             <div className="collage-overlay">

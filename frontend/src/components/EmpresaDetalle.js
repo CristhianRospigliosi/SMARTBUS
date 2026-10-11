@@ -117,7 +117,7 @@ export default function EmpresaDetalle({
             setCargandoEmpresa(true);
 
             const res = await axios.get(
-                `http://localhost:80/api_2/empresa-completa/${idEmpresa}`
+                `http://localhost:8080/api/v2/empresa/${idEmpresa}`
             );
 
             console.log("RESPUESTA COMPLETA:", res.data);
@@ -286,11 +286,11 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                     <div className="rutas-botones">
                         {rutasActuales.map((ruta) => (
                             <button
-                                key={ruta.id_ruta}
+                                key={ruta.idRuta}
                                 className={`ruta-boton ${
                                     rutaActual &&
-                                    Number(rutaActual.id_ruta) ===
-                                        Number(ruta.id_ruta)
+                                    Number(rutaActual.idRuta) ===
+                                        Number(ruta.idRuta)
                                         ? "ruta-boton-activo"
                                         : ""
                                 }`}
@@ -310,13 +310,13 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                     <div className="resultado-card">
                         <div className="resultado-imagen">
                             <img
-                                src={`${rutaActual.imagen_url}?v=${Date.now()}`}
+                                src={`${rutaActual.imagen}?v=${Date.now()}`}
                                 alt={rutaActual.nombre_ruta}
                                 onLoad={() => {
-                                    console.log("IMAGEN CARGADA CORRECTAMENTE:", rutaActual.imagen_url);
+                                    console.log("IMAGEN CARGADA CORRECTAMENTE:", rutaActual.imagen);
                                 }}
                                 onError={() => {
-                                    console.log("ERROR CARGANDO IMAGEN:", rutaActual.imagen_url);
+                                    console.log("ERROR CARGANDO IMAGEN:", rutaActual.imagen);
                                 }}
                             />
                         </div>
@@ -326,29 +326,29 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
 
                             <p className="descripcion">
                                 Esta ruta conecta{" "}
-                                <strong>{rutaActual.dstrto_orgen}</strong> con{" "}
-                                <strong>{rutaActual.dstrto_dstno}</strong>.
+                                <strong>{rutaActual.origen}</strong> con{" "}
+                                <strong>{rutaActual.destino}</strong>.
                             </p>
 
                             <div className="resultado-detalles">
                                 <p>
                                     <strong>Origen:</strong>{" "}
-                                    {rutaActual.dstrto_orgen}
+                                    {rutaActual.origen}
                                 </p>
 
                                 <p>
                                     <strong>Destino:</strong>{" "}
-                                    {rutaActual.dstrto_dstno}
+                                    {rutaActual.destino}
                                 </p>
 
                                 <p>
                                     <strong>Distancia:</strong>{" "}
-                                    {rutaActual.dstncia_km} km
+                                    {rutaActual.distancia} km
                                 </p>
 
                                 <p>
                                     <strong>Duración estimada:</strong>{" "}
-                                    {rutaActual.drcion_estmda}
+                                    {rutaActual.duracion}
                                 </p>
 
                                 <p>

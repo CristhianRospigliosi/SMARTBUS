@@ -24,6 +24,7 @@ const handleSubmit = (event) => {
         .then(function(response) {
             console.log("CHECKPOINT 2: Backend respondió");
             console.log("Respuesta del backend:", response.data);
+            navigate("/");
         })
         .catch(function(error) {
 

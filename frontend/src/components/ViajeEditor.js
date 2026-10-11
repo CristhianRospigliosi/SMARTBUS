@@ -27,7 +27,7 @@ export default function ViajeEditor({ ruta, user }) {
 
       const res = await axios.get(
         `${API_URL}/admin-viaje-ruta?id_ruta=${ruta.id_ruta}&email=${encodeURIComponent(
-          user.email
+          user?.email
         )}`
       );
 
@@ -66,7 +66,7 @@ export default function ViajeEditor({ ruta, user }) {
 
     try {
       const res = await axios.post(`${API_URL}/admin-guardar-viaje`, {
-        email_admin: user.email,
+        email_admin: user?.email,
         id_ruta: ruta.id_ruta,
         hora_salida: viaje.hora_salida,
         hora_llegada: viaje.hora_llegada,

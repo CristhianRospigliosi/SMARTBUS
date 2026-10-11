@@ -5,7 +5,7 @@ import { FaPencilAlt, FaCheck } from "react-icons/fa";
 import './UserPerfil.css';
 
 export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
-    console.log("USER EN PERFIL:", user.apellido);
+    console.log("USER EN PERFIL:", user?.apellido);
     const navigate = useNavigate();
     const [visitadas, setVisitadas] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -19,7 +19,7 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
     const confirmDelete = async () => {
 
         try {
-            const url = `http://localhost:80/api_2/users/${user.id_persona}`;
+            const url = `http://localhost:8080/api/v1/delete_user/${user.dni}`;
 
             const response = await axios.delete(url);
 
@@ -89,7 +89,7 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
             if (!user?.dni) return;
 
             try {
-                const res = await axios.get(`http://localhost:80/api_2/visitadas/${user.id}`);
+                const res = await axios.get(`http://localhost:80/api_2/visitadas/${user?.id}`);
                 if (res.data && res.data.status === 1 && Array.isArray(res.data.visitadas)) {
                     setVisitadas(res.data.visitadas);
                 } else {
@@ -157,9 +157,9 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
 
         try {
             const res = await axios.post(
-                "http://localhost:80/api_2/update-user",
+                "http://localhost:8080/api/v1/update",
                 {
-                    id: user.id_persona,
+                    id: user?.dni,
                     field,
                     value: limpio
                 }
@@ -167,7 +167,6 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
 
             if (res.data.status === 1) {
                 setUser({ ...user, [field]: limpio });
-                alert(res.data.message || "Dato actualizado correctamente.");
                 return true;
             } else {
                 alert(res.data.message || "No se pudo actualizar el dato.");
@@ -218,11 +217,11 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
                             </>
                         ) : (
                             <>
-                                {user.nombre}{" "}
+                                {user?.nombre}{" "}
                                 <span
                                     className="edit-icon-b2"
                                     onClick={() => {
-                                        setTempName(user.nombre);
+                                        setTempName(user?.nombre);
                                         setIsEditingName(true);
                                     }}
                                 >
@@ -259,11 +258,11 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
                             </>
                         ) : (
                             <>
-                                {user.apellido}{" "}
+                                {user?.apellido}{" "}
                                 <span
                                     className="edit-icon-b2"
                                     onClick={() => {
-                                        setTempApellido(user.apellido);
+                                        setTempApellido(user?.apellido);
                                         setIsEditingApellido(true);
                                     }}>
                                     <FaPencilAlt />
@@ -303,11 +302,11 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
                             </>
                         ) : (
                             <>
-                                {user.numero}{" "}
+                                {user?.numero}{" "}
                                 <span
                                     className="edit-icon-b2"
                                     onClick={() => {
-                                        setTempNumero(user.numero);
+                                        setTempNumero(user?.numero);
                                         setIsEditingNumero(true);
                                     }}>
                                     <FaPencilAlt />
@@ -346,11 +345,11 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
                             </>
                         ) : (
                             <>
-                                {user.email}{" "}
+                                {user?.email}{" "}
                                 <span
                                     className="edit-icon-b2"
                                     onClick={() => {
-                                        setTempEmail(user.email);
+                                        setTempEmail(user?.email);
                                         setIsEditingEmail(true);
                                     }}>
                                     <FaPencilAlt />
@@ -363,32 +362,6 @@ export default function Perfil({ user, setUser, setAtraccion, setProvincia }) {
 
             <button onClick={handleLogout}>Logout</button>
 
-            {visitadas.length > 0 && <h2>🏝️ Lugares visitados</h2>}
-
-            {loading ? (
-                <p>Cargando lugares visitados...</p>
-            ) : visitadas.length === 0 ? (
-                <p>No has marcado ningún lugar como visitado aún.</p>
-            ) : (
-                <div className="reel">
-                    {visitadas.map((a) => (
-                        <div
-                            key={a.atraccion_id}
-                            className="reel-item"
-                            onClick={() => handleVisitadaClick(a)}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <img
-                                src={a.image_url || "/placeholder.jpg"}
-                                alt={a.atraccion_nombre}
-                                width="150"
-                            />
-                            <p>{a.atraccion_nombre}</p>
-                        </div>
-                    ))}
-                </div>
-                
-            )}
             {showConfirm && (
                 <div className="modal-overlay">
                 <div className="modal-box">

@@ -66,7 +66,7 @@ function AppContent() {
         {/* Login */}
         {user ? (
           <div className="login-section">
-            <Link  className="nav-link login-button" to="user/perfil">{user.username}</Link>
+            <Link  className="nav-link login-button" to="user/perfil">{user?.username}</Link>
           </div>
         ) : (
           <div className="login-section">

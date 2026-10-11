@@ -29,7 +29,7 @@ export default function CoordenadasEditor({ ruta, user }) {
 
       const res = await axios.get(
         `${API_URL}/admin-ruta-coordenadas?id_ruta=${ruta.id_ruta}&email=${encodeURIComponent(
-          user.email
+          user?.email
         )}`
       );
 
@@ -73,7 +73,7 @@ export default function CoordenadasEditor({ ruta, user }) {
 
     try {
       const res = await axios.post(`${API_URL}/admin-toggle-paradero`, {
-        email_admin: user.email,
+        email_admin: user?.email,
         id_coordenada: coord.id_coordenada,
         nombre_paradero: nombre,
       });
@@ -98,7 +98,7 @@ export default function CoordenadasEditor({ ruta, user }) {
 
     try {
       const res = await axios.post(`${API_URL}/admin-eliminar-coordenada`, {
-        email_admin: user.email,
+        email_admin: user?.email,
         id_coordenada: coord.id_coordenada,
       });
 
@@ -121,7 +121,7 @@ export default function CoordenadasEditor({ ruta, user }) {
 
     try {
       const res = await axios.post(`${API_URL}/admin-agregar-coordenada`, {
-        email_admin: user.email,
+        email_admin: user?.email,
         id_ruta: ruta.id_ruta,
         sentido: nuevaCoord.sentido,
         orden: nuevaCoord.orden || null,
@@ -157,7 +157,7 @@ export default function CoordenadasEditor({ ruta, user }) {
 
     try {
       const res = await axios.post(`${API_URL}/admin-actualizar-coordenada`, {
-        email_admin: user.email,
+        email_admin: user?.email,
         id_coordenada: editando.id_coordenada,
         latitud: editando.latitud,
         longitud: editando.longitud,

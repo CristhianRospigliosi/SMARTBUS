@@ -194,7 +194,7 @@ export default function RutaMapa({ ruta, user = null }) {
 
         try {
             const res = await axios.post(`${API_URL}/admin-crear-incidencia`, {
-                email_admin: user.email,
+                email_admin: user?.email,
                 id_ruta: ruta.id_ruta,
                 id_coordenada: coordenada.id_coordenada,
                 tipo,
@@ -219,7 +219,7 @@ export default function RutaMapa({ ruta, user = null }) {
 
         try {
             const res = await axios.post(`${API_URL}/admin-quitar-incidencia`, {
-                email_admin: user.email,
+                email_admin: user?.email,
                 id_incidencia: idIncidencia
             });
 

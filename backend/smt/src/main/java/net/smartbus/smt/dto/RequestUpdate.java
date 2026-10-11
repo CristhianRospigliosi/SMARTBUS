@@ -2,13 +2,15 @@ package net.smartbus.smt.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor 
+@NoArgsConstructor 
 public class RequestUpdate {
     
-    Long id;
-    String fild;
+    String id;
+    String field;
     String value;
 
 }

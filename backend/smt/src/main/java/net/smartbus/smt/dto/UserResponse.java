@@ -9,8 +9,9 @@ public class UserResponse {
     int status;
     String username;
     String dni;
-    Long id_persona;
+    Long id_usuario;
     String nombre;
     String apellido;
     String email;
+    String numero;
 }

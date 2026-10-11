@@ -29,7 +29,7 @@ export default function RDFPage({ user }) {
       setLoading(true);
 
       const res = await axios.get(
-        `${API_URL}/admin-empresas?email=${encodeURIComponent(user.email)}`
+        `${API_URL}/admin-empresas?email=${encodeURIComponent(user?.email)}`
       );
 
       if (res.data.status === 1) {
@@ -71,7 +71,7 @@ export default function RDFPage({ user }) {
         telefono: empresaEditando.telefono,
         email: empresaEditando.email,
         pg_web: empresaEditando.pg_web,
-        email_admin: user.email,
+        email_admin: user?.email,
       });
 
       alert(res.data.message);
@@ -107,7 +107,7 @@ export default function RDFPage({ user }) {
         dstncia_km: rutaEditando.dstncia_km,
         drcion_estmda: rutaEditando.drcion_estmda,
         imagen_url: rutaEditando.imagen_url,
-        email_admin: user.email,
+        email_admin: user?.email,
       });
 
       alert(res.data.message);

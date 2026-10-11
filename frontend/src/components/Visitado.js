@@ -47,7 +47,7 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
 
     useEffect(() => {
         if (user && atraccion?.atraccion_id) {
-            axios.get(`http://localhost:80/api_2/visitado/${user.id}/${atraccion.atraccion_id}`)
+            axios.get(`http://localhost:80/api_2/visitado/${user?.id}/${atraccion.atraccion_id}`)
                 .then(res => setVisited(res.data.visited))
                 .catch(err => console.error("Error verificando visitado:", err));
         }
@@ -57,7 +57,7 @@ export default function Busqueda({ user, atraccion, setAtraccion }) {
         if (!user || !atraccion) return;
 
         axios.post("http://localhost:80/api_2/visitado", {
-            user_id: user.id,
+            user_id: user?.id,
             atraccion_id: atraccion.atraccion_id
         })
         .then((res) => {

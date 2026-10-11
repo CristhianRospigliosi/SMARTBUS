@@ -25,5 +25,6 @@ public interface UserRepository extends JpaRepository<Users, Long> {
     boolean existsByEmail(@Param("email") String email);
 
     Optional<Users> findByEmail(String username); 
+    Optional<Users> findByPersona_DNI(String dni);
 
 }
