@@ -10,5 +10,19 @@ services:
       - mariadb_data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d
 
+  postgres_isam:
+    build:
+      context: ./isam
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_USER: smartbus
+      POSTGRES_PASSWORD: clave_prueba_123
+      POSTGRES_DB: geodatos
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_isam_data:/var/lib/postgresql
+
 volumes:
-    mariadb_data:
+  mariadb_data:
+  postgres_isam_data:
