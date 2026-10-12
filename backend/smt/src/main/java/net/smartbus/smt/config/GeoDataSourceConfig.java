@@ -1,7 +1,5 @@
 package net.smartbus.smt.config;
 
-import javax.sql.DataSource;
-
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -12,8 +10,13 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 @Configuration
 public class GeoDataSourceConfig {
 
-    @Bean(name = "geoDataSource")
-    public DataSource geoDataSource(
+    /*
+     * No se registra un segundo DataSource como bean porque Spring Boot ya usa
+     * spring.datasource.* para la conexion principal de MariaDB/JPA.
+     * Este JdbcTemplate es exclusivo para PostgreSQL (geodatos).
+     */
+    @Bean(name = "geoJdbcTemplate")
+    public JdbcTemplate geoJdbcTemplate(
             @Value("${geo.datasource.url}") String url,
             @Value("${geo.datasource.username}") String username,
             @Value("${geo.datasource.password}") String password) {
@@ -23,12 +26,7 @@ public class GeoDataSourceConfig {
         dataSource.setUrl(url);
         dataSource.setUsername(username);
         dataSource.setPassword(password);
-        return dataSource;
-    }
 
-    @Bean(name = "geoJdbcTemplate")
-    public JdbcTemplate geoJdbcTemplate(
-            @Qualifier("geoDataSource") DataSource geoDataSource) {
-        return new JdbcTemplate(geoDataSource);
+        return new JdbcTemplate(dataSource);
     }
 }
