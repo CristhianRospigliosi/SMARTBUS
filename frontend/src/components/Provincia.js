@@ -93,6 +93,8 @@ export default function Empresas({
                 `http://localhost:8080/api/v2/empresa/${id_empresa}`
             );
 
+            console.log("RESPUESTA COMPLETA DEL BACKEND:", JSON.stringify(res.data, null, 2));
+
             if (res.data.status !== 1) {
                 alert("No se encontró información de la empresa.");
                 return;

@@ -19,3 +19,4 @@ RUN make && make install && make test-core
 COPY docker/00_extension.sql /docker-entrypoint-initdb.d/00_extension.sql
 COPY scripts /scripts
 COPY test/test_pg.sql /scripts/test_pg.sql
+COPY docker/10_geodatos.sql /docker-entrypoint-initdb.d/10_geodatos.sql

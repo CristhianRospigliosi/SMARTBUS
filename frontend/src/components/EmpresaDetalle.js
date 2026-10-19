@@ -49,6 +49,62 @@ const informacionEmpresas = [
     }
 ];
 
+// El backend devuelve { route: {...}, coordenada: [...] }.
+// Normalizamos los nombres para que Provincia.js y RutaMapa reciban
+// siempre el formato que esperan, incluso desde sessionStorage.
+function normalizarEmpresa(datos) {
+    if (!datos) return null;
+
+    return {
+        ...datos,
+        nombre: datos.nombre ?? datos.nombre_empresa,
+        nombre_empresa: datos.nombre_empresa ?? datos.nombre
+    };
+}
+
+function normalizarRuta(item) {
+    if (!item) return null;
+
+    const ruta = item.route ?? item;
+    if (!ruta) return null;
+
+    const puntos = item.coordenada ?? item.coordenadas ??
+        ruta.coordenadas ?? ruta.coordenada ?? [];
+
+    const coordenadas = (Array.isArray(puntos) ? puntos : []).map((punto) => ({
+        ...punto,
+        id_coordenada: punto.id_coordenada ?? punto.idCoordenada,
+        id_ruta: punto.id_ruta ?? punto.idRuta,
+        id_paradero: punto.id_paradero ?? punto.idParadero
+    }));
+
+    return {
+        ...ruta,
+        idRuta: ruta.idRuta ?? ruta.id_ruta,
+        id_ruta: ruta.id_ruta ?? ruta.idRuta,
+        imagen: ruta.imagen ?? ruta.imagen_url ?? null,
+        imagen_url: ruta.imagen_url ?? ruta.imagen ?? null,
+        coordenadas,
+        paraderos: Array.isArray(ruta.paraderos) ? ruta.paraderos : []
+    };
+}
+
+function normalizarRutas(items) {
+    return (Array.isArray(items) ? items : [])
+        .map(normalizarRuta)
+        .filter(Boolean);
+}
+
+function leerAlmacenado(clave) {
+    try {
+        const valor = sessionStorage.getItem(clave);
+        return valor ? JSON.parse(valor) : null;
+    } catch (error) {
+        console.warn(`No se pudo leer ${clave} desde sessionStorage:`, error);
+        return null;
+    }
+}
+
 export default function EmpresaDetalle({
     empresa,
     rutasEmpresa,
@@ -62,23 +118,26 @@ export default function EmpresaDetalle({
 
     const reelRef = useRef(null);
 
-    const empresaInicial =
+    const empresaInicial = normalizarEmpresa(
         location.state?.empresa ||
         empresa ||
-        JSON.parse(sessionStorage.getItem("empresaSeleccionada"));
+        leerAlmacenado("empresaSeleccionada")
+    );
 
-    const rutasIniciales =
+    const rutasIniciales = normalizarRutas(
         location.state?.rutas ||
         rutasEmpresa ||
-        JSON.parse(sessionStorage.getItem("rutasEmpresa")) ||
-        [];
+        leerAlmacenado("rutasEmpresa") ||
+        []
+    );
 
-    const rutaInicial =
+    const rutaInicial = normalizarRuta(
         location.state?.rutaSeleccionada ||
         rutaSeleccionada ||
-        JSON.parse(sessionStorage.getItem("rutaSeleccionada")) ||
+        leerAlmacenado("rutaSeleccionada") ||
         rutasIniciales[0] ||
-        null;
+        null
+    );
 
     const [empresaActual, setEmpresaActual] = useState(empresaInicial);
     const [rutasActuales, setRutasActuales] = useState(rutasIniciales);
@@ -120,19 +179,20 @@ export default function EmpresaDetalle({
                 `http://localhost:8080/api/v2/empresa/${idEmpresa}`
             );
 
-            console.log("RESPUESTA COMPLETA:", res.data);
-            console.log("RUTAS QUE LLEGAN:", res.data.rutas);
-            console.log("PRIMERA RUTA:", res.data.rutas?.[0]);
-            console.log("IMAGEN DE LA PRIMERA RUTA:", res.data.rutas?.[0]?.imagen_url);
+            console.log("RESPUESTA COMPLETA DEL BACKEND:", res.data);
             
             if (res.data.status !== 1) {
                 alert("No se encontró información de la empresa.");
                 return;
             }
 
-            const empresaCargada = res.data.empresa;
-            const rutasCargadas = res.data.rutas || [];
-            const primeraRuta = rutasCargadas.length > 0 ? rutasCargadas[0] : null;
+            const empresaCargada = normalizarEmpresa(res.data.empresa);
+            const rutasCargadas = normalizarRutas(res.data.rutas);
+            const primeraRuta = rutasCargadas[0] ?? null;
+
+            console.log("EMPRESA NORMALIZADA:", empresaCargada);
+            console.log("RUTAS NORMALIZADAS:", rutasCargadas);
+            console.log("COORDENADAS DE LA PRIMERA RUTA:", primeraRuta?.coordenadas);
 
             setEmpresaActual(empresaCargada);
             setRutasActuales(rutasCargadas);
@@ -161,18 +221,16 @@ export default function EmpresaDetalle({
             }
         } catch (error) {
             console.error("Error cargando empresa:", error);
+            console.error("RESPUESTA DEL ERROR HTTP:", error.response?.data);
             alert("No se pudo cargar la información de la empresa.");
         } finally {
             setCargandoEmpresa(false);
         }
     };
 
+    // Consultar el backend aunque existan datos antiguos en sessionStorage.
     useEffect(() => {
-        if (
-            id_empresa &&
-            (!empresaActual ||
-                Number(empresaActual.id_empresa) !== Number(id_empresa))
-        ) {
+        if (id_empresa) {
             cargarEmpresaPorId(id_empresa, false);
         }
     }, [id_empresa]);
@@ -188,11 +246,11 @@ export default function EmpresaDetalle({
     };
 
     const scrollLeft = () => {
-        reelRef.current.scrollBy({ left: -300, behavior: "smooth" });
+        reelRef.current?.scrollBy({ left: -300, behavior: "smooth" });
     };
 
     const scrollRight = () => {
-        reelRef.current.scrollBy({ left: 300, behavior: "smooth" });
+        reelRef.current?.scrollBy({ left: 300, behavior: "smooth" });
     };
 
     
@@ -215,9 +273,8 @@ export default function EmpresaDetalle({
             </div>
         );
     }
-console.log("RUTA ACTUAL EN PANTALLA:", rutaActual);
-console.log("IMAGEN_URL ACTUAL:", rutaActual?.imagen_url);
-console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta);
+    console.log("RUTA ACTUAL EN PANTALLA:", rutaActual);
+    console.log("COORDENADAS PARA EL MAPA:", rutaActual?.coordenadas);
     return (
         <div className="ciudad-container">
             <section
@@ -310,13 +367,13 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
                     <div className="resultado-card">
                         <div className="resultado-imagen">
                             <img
-                                src={`${rutaActual.imagen}?v=${Date.now()}`}
+                                src={rutaActual.imagen || imagenRuta}
                                 alt={rutaActual.nombre_ruta}
-                                onLoad={() => {
-                                    console.log("IMAGEN CARGADA CORRECTAMENTE:", rutaActual.imagen);
-                                }}
-                                onError={() => {
-                                    console.log("ERROR CARGANDO IMAGEN:", rutaActual.imagen);
+                                onError={(event) => {
+                                    // Si la ruta de imagen del backend no se sirve en React,
+                                    // mostrar una imagen local sin repetir el error.
+                                    event.currentTarget.onerror = null;
+                                    event.currentTarget.src = imagenRuta;
                                 }}
                             />
                         </div>
@@ -353,9 +410,13 @@ console.log("SRC FINAL QUE USA LA IMAGEN:", rutaActual?.imagen_url || imagenRuta
 
                                 <p>
                                     <strong>Paraderos registrados:</strong>{" "}
-                                    {rutaActual.paraderos
+                                    {rutaActual.paraderos.length > 0
                                         ? rutaActual.paraderos.length
-                                        : 0}
+                                        : new Set(
+                                            rutaActual.coordenadas
+                                                .map((p) => p.id_paradero)
+                                                .filter((id) => id != null)
+                                        ).size}
                                 </p>
                             </div>
                         </div>
