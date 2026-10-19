@@ -1,21 +1,3 @@
-/*
- * isam_am.c — Index Access Method "isam" para PostgreSQL 18.
- *
- * Este archivo es el PEGAMENTO: traduce las llamadas de PostgreSQL
- * (ambuild, aminsert, amgettuple, ...) a llamadas al núcleo ISAM
- * (isam_core.c), que trabaja sobre archivos .dat.
- *
- * Flujo:
- *   CREATE INDEX ... USING isam  ->  isam_build()   -> isam_construir()
- *   INSERT en la tabla           ->  isam_insert()  -> isam_insertar()
- *   SELECT ... WHERE id = x      ->  isam_beginscan/rescan/gettuple
- *                                    -> isam_rango()  (devuelve TIDs)
- *   VACUUM                       ->  isam_bulkdelete() -> isam_vacuum()
- *
- * Los archivos viven en  $PGDATA/pg_isam/<oid_base>_<relfilenumber>/
- * y NO pasan por el buffer manager de PostgreSQL ni por el WAL
- * (la rúbrica no exige WAL propio ni concurrencia completa).
- */
 #include "postgres.h"
 
 #include <sys/stat.h>
